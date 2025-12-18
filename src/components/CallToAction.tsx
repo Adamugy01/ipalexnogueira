@@ -55,7 +55,7 @@ const CallToAction = () => {
           </div>
           
           <p className="mt-8 text-sm text-primary-foreground/70">
-            ★ Estoque completo • Atendimento especializado • Preços competitivos
+            ★ Estoque completo • Atendimento especializado • Preços que cabem no bolso
           </p>
         </div>
       </div>
