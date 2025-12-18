@@ -1,5 +1,5 @@
 import { Button } from "./ui/button";
-import { ArrowRight, Package, Truck, Clock } from "lucide-react";
+import { ArrowRight, Package, Clock, BadgeDollarSign } from "lucide-react";
 
 const Hero = () => {
   return (
@@ -43,8 +43,8 @@ const Hero = () => {
         <div className="mt-16 grid animate-fade-in grid-cols-1 gap-4 [animation-delay:300ms] sm:grid-cols-3">
           {[
             { icon: Package, text: "Estoque completo e variado" },
-            { icon: Truck, text: "Entrega para sua obra" },
             { icon: Clock, text: "Atendimento ágil" },
+            { icon: BadgeDollarSign, text: "Preços que cabem no bolso" },
           ].map((item, index) => (
             <div 
               key={index}
