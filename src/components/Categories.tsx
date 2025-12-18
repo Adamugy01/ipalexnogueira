@@ -13,7 +13,7 @@ const categories = [
   {
     icon: Layers,
     title: "Materiais Básicos",
-    items: ["Cimento", "Areia", "Brita", "Blocos", "Tijolos", "Ferro", "Aço"],
+    items: ["Cimento", "Blocos", "Tijolos", "Ferro", "Aço", "Madeira", "Argamassa"],
   },
   {
     icon: Paintbrush,
