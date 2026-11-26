@@ -1,0 +1,12 @@
+# Verificação da reconstrução
+- Referência analisada: HTML renderizado, folha de estilos, configuração do vídeo e imagem de ecrã.
+- Materiais originais copiados para armazenamento de assets: pinturas desktop/mobile, selos desktop/mobile, logótipos e fontes Creato.
+- Vídeo autorizado descarregado do HLS e remultiplexado sem recodificação: 404 × 720, 1974,229333 segundos, MP4 fast-start de 110 019 611 bytes. O asset alojado responde 200, video/mp4 e Accept-Ranges: bytes.
+- Chromium a 1366 × 768 e 390 × 844: reprodução real avança, duração correta, sem erros JavaScript nem excesso horizontal. O localhost não serve o gateway de assets; os testes usaram os mesmos ficheiros descarregados, com respostas parciais de vídeo. A reprodução na publicação permanece por verificar após publicar.
+- Regra original: botão abaixo do vídeo após 1564 segundos, disponível aos visitantes que já chegaram a esse ponto; três testes passam, com 14 asserções.
+- Checkout: destino https://checkout.escalepay.com/4682439, título Escalepay Checkout; parâmetros preservados na URL. Não foi feito pagamento; associação interna de UTMs pela EscalePay não confirmada.
+- UTMs preservadas no checkout e ao abrir a política e regressar, em região onde a captura é permitida. Recusa remove atribuição e mantém matrícula disponível. Região PT sem autorização bloqueia captura e transmissão.
+- Recuperação após 15 segundos, saída pelo topo em desktop e regresso ao topo após rolagem em dispositivo tátil. Mostrada uma vez por sessão, dispensável; sem manipulação do histórico, beforeunload ou bloqueio da saída. Diálogo aberto e fechado no teste.
+- Loader original UTMify preservado, mas inativo: o runtime encaminha metadados da página a plataformas configuradas remotamente e o contexto religioso exige verificar a restrição da Meta. Aguarda confirmação dos destinatários pelo utilizador. Não foi testada transmissão real nem receção, atribuição ou compra.
+- Rota de consentimento: automático fora das regiões de consentimento quando elegível, bloqueado nas restantes sem autorização; Global Privacy Control e recusas prevalecem. Definições permanentes e política incluídas.
+- Build mais recente: OK. Não publicado nesta tarefa.
