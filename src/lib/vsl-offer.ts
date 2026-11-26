@@ -5,6 +5,9 @@ export function formatKwanza(amount: number) {
 }
 
 export type RecoveryTrigger = "pause" | "exit" | "scroll" | "timer";
+export function videoTapAction(paused: boolean, ended: boolean): "play" | "pause" {
+  return paused || ended ? "play" : "pause";
+}
 export function shouldShowRecovery(trigger: RecoveryTrigger, started: boolean, ended: boolean) {
   return started && !ended && (trigger === "pause" || trigger === "exit");
 }

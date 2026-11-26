@@ -1,4 +1,5 @@
 # Reconstrução da VSL
+- [x] Remover os controlos nativos marcados e verificar toque para pausar, aviso e continuação da aula em telemóvel e computador.
 - [x] Remover elementos marcados e estabilizar a disposição sem rolagem automática.
 - [x] Reproduzir o aviso sobre o vídeo, apenas por pausa ou intenção de saída; em telemóvel, preservado ao regressar, sem impedir sair.
 - [x] Mostrar a oferta para Angola com preço de referência e verificar os comportamentos em computador e telemóvel.

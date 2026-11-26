@@ -3,7 +3,7 @@ import { Hand, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCheckout } from "./TrackingProvider";
 import { revealCheckout } from "@/lib/attribution";
-import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery } from "@/lib/vsl-offer";
+import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery, videoTapAction } from "@/lib/vsl-offer";
 import video from "@/assets/vsl/aula-original.mp4.asset.json";
 import poster from "@/assets/vsl/aula-poster.jpg.asset.json";
 
@@ -27,6 +27,7 @@ export default function VslExperience() {
   const player = useRef<HTMLVideoElement>(null);
   const resumeButton = useRef<HTMLButtonElement>(null);
   const [started, setStarted] = useState(false);
+  const [paused, setPaused] = useState(true);
   const [error, setError] = useState(false);
   const [cta, setCta] = useState(() => { try { return sessionStorage.getItem("vsl_cta_revealed") === "1"; } catch { return false; } });
   const [recovery, setRecovery] = useState(false);
@@ -70,14 +71,23 @@ export default function VslExperience() {
     setRecovery(false);
     try { await current.play(); setStarted(true); } catch { setError(true); }
   };
+  const tapVideo = () => {
+    const current = player.current;
+    if (!current) return;
+    if (videoTapAction(current.paused, current.ended) === "pause") {
+      current.pause();
+    } else {
+      void play();
+    }
+  };
   return <div className="stage__video">
     <div className="video-shell">
-      <video ref={player} className="native-video" src={video.url} poster={poster.url} playsInline controls={started && !recovery} preload="metadata" onTimeUpdate={onProgress} onPause={() => showRecovery("pause")} onEnded={onProgress} onPlay={() => { setStarted(true); setRecovery(false); }} onError={() => setError(true)} onLoadedMetadata={() => {
+      <video ref={player} className="native-video" src={video.url} poster={poster.url} playsInline controls={false} disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" preload="metadata" onTimeUpdate={onProgress} onPause={() => { setPaused(true); showRecovery("pause"); }} onEnded={onProgress} onPlay={() => { setPaused(false); setStarted(true); setRecovery(false); }} onError={() => setError(true)} onLoadedMetadata={() => {
         const current = player.current;
         if (!current) return;
         try { const saved = Number(sessionStorage.getItem("vsl_video_position")); if (saved > 0 && saved < current.duration - 2) current.currentTime = saved; } catch { /* start at zero */ }
       }} aria-label="Aula especial do Padre Alex Nogueira"/>
-      {!started && <Button variant="ghost" className="video-start" aria-label="Reproduzir aula" onClick={() => { void play(); }}><span className="play-disc"><Play size={26} strokeWidth={1.5}/></span></Button>}
+      {!recovery && <Button variant="ghost" className="video-start" aria-label={paused ? "Reproduzir aula" : "Pausar aula"} onClick={tapVideo}>{(!started || paused) && <span className="play-disc"><Play size={26} strokeWidth={1.5}/></span>}</Button>}
       {recovery && <div className="video-recovery" role="dialog" aria-modal="false" aria-labelledby="recovery-message" onKeyDown={event => { if (event.key === "Escape") setRecovery(false); }}>
         <Button variant="ghost" size="icon" className="recovery-close" aria-label="Fechar aviso" title="Fechar aviso" onClick={() => setRecovery(false)}><X/></Button>
         <div className="recovery-content">
