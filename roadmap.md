@@ -1,4 +1,5 @@
 # Reconstrução da VSL
+- [x] Retirar o escudo do rodapé e o X do aviso; animar o avanço visual rápido no início e lento no final, sem alterar a aula; testes e reprodução verificados em telemóvel e computador.
 - [x] Adicionar pausa, som e progresso discretos como na referência e corrigir o fundo dourado do toque; verificado em / e /index, computador e telemóvel.
 - [x] Remover os controlos nativos marcados e verificar toque para pausar, aviso e continuação da aula em telemóvel e computador.
 - [x] Remover elementos marcados e estabilizar a disposição sem rolagem automática.

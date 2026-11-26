@@ -5,6 +5,12 @@ export function formatKwanza(amount: number) {
 }
 
 export type RecoveryTrigger = "pause" | "exit" | "scroll" | "timer";
+/** Visual easing only; playback speed and checkout timing remain unchanged. */
+export function videoDisplayProgress(time: number, duration: number) {
+  if (!Number.isFinite(time) || !Number.isFinite(duration) || duration <= 0) return 0;
+  const ratio = Math.min(1, Math.max(0, time / duration));
+  return (1 - (1 - ratio) ** 2) * 100;
+}
 export function videoTapAction(paused: boolean, ended: boolean): "play" | "pause" {
   return paused || ended ? "play" : "pause";
 }

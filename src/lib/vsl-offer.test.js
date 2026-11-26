@@ -1,7 +1,23 @@
 import { describe, expect, test } from "bun:test";
-import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery, videoTapAction } from "./vsl-offer";
+import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery, videoTapAction, videoDisplayProgress } from "./vsl-offer";
 
 describe("Oferta para Angola e recuperação", () => {
+  test("a barra avança mais depressa no início e desacelera até ao fim real", () => {
+    expect(videoDisplayProgress(0, 100)).toBe(0);
+    expect(videoDisplayProgress(25, 100)).toBe(43.75);
+    expect(videoDisplayProgress(50, 100)).toBe(75);
+    expect(videoDisplayProgress(75, 100)).toBe(93.75);
+    expect(videoDisplayProgress(99, 100)).toBeLessThan(100);
+    expect(videoDisplayProgress(100, 100)).toBe(100);
+    expect(videoDisplayProgress(25, 100)).toBeGreaterThan(videoDisplayProgress(100, 100) - videoDisplayProgress(75, 100));
+  });
+  test("barra limita valores inválidos e acompanha a posição retomada", () => {
+    expect(videoDisplayProgress(-5, 100)).toBe(0);
+    expect(videoDisplayProgress(120, 100)).toBe(100);
+    expect(videoDisplayProgress(10, NaN)).toBe(0);
+    expect(videoDisplayProgress(10, 0)).toBe(0);
+    expect(videoDisplayProgress(50, 100)).toBe(75);
+  });
   test("tocar durante a reprodução pausa e permite mostrar a recuperação", () => {
     expect(videoTapAction(false, false)).toBe("pause");
     expect(shouldShowRecovery("pause", true, false)).toBe(true);

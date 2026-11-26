@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Hand, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { Hand, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCheckout } from "./TrackingProvider";
 import { revealCheckout } from "@/lib/attribution";
-import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery, videoTapAction } from "@/lib/vsl-offer";
+import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery, videoTapAction, videoDisplayProgress } from "@/lib/vsl-offer";
 import video from "@/assets/vsl/aula-original.mp4.asset.json";
 import poster from "@/assets/vsl/aula-poster.jpg.asset.json";
 
@@ -57,10 +57,21 @@ export default function VslExperience() {
     };
   }, []);
   useEffect(() => { if (recovery) resumeButton.current?.focus({ preventScroll: true }); }, [recovery]);
+  useEffect(() => {
+    if (paused) return;
+    let frame = 0;
+    const update = () => {
+      const current = player.current;
+      if (current) setProgress(videoDisplayProgress(current.currentTime, current.duration));
+      frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, [paused]);
   const onProgress = () => {
     const current = player.current;
     if (!current) return;
-    setProgress(Number.isFinite(current.duration) && current.duration > 0 ? current.currentTime / current.duration * 100 : 0);
+    setProgress(videoDisplayProgress(current.currentTime, current.duration));
     if (revealCheckout(current.currentTime, cta) && !cta) {
       setCta(true);
       try { sessionStorage.setItem("vsl_cta_revealed", "1"); } catch { /* storage unavailable */ }
@@ -96,10 +107,9 @@ export default function VslExperience() {
           <Button variant="ghost" size="icon" className="video-control bg-transparent hover:bg-transparent active:bg-transparent" aria-label={paused ? "Retomar vídeo" : "Pausar vídeo"} title={paused ? "Retomar vídeo" : "Pausar vídeo"} onClick={tapVideo}>{paused ? <Play/> : <Pause/>}</Button>
           <Button variant="ghost" size="icon" className="video-control bg-transparent hover:bg-transparent active:bg-transparent" aria-label={muted ? "Ativar som" : "Desativar som"} title={muted ? "Ativar som" : "Desativar som"} aria-pressed={muted} onClick={() => { const current = player.current; if (current) current.muted = !current.muted; }}>{muted ? <VolumeX/> : <Volume2/>}</Button>
         </div>
-        <progress className="video-progress" value={progress} max={100} aria-label="Progresso da aula"/>
+        <progress className="video-progress" value={progress} max={100} aria-label="Progresso da aula" aria-valuetext="Avanço visual da aula"/>
       </div>}
       {recovery && <div className="video-recovery" role="dialog" aria-modal="false" aria-labelledby="recovery-message" onKeyDown={event => { if (event.key === "Escape") setRecovery(false); }}>
-        <Button variant="ghost" size="icon" className="recovery-close" aria-label="Fechar aviso" title="Fechar aviso" onClick={() => setRecovery(false)}><X/></Button>
         <div className="recovery-content">
           <div className="recovery-message"><p id="recovery-message">Este vídeo ficará fora do ar em breve. Essa é sua última chance de assistir até o final</p><span className="recovery-stop" aria-hidden="true"><Hand/></span></div>
           <Button ref={resumeButton} className="recovery-resume" onClick={() => { void play(); }}>CONTINUAR ASSISTINDO</Button>
