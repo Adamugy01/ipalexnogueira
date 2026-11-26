@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { Hand, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useCheckout } from "./TrackingProvider";
 import { revealCheckout } from "@/lib/attribution";
+import { ANGOLA_OFFER, formatKwanza, shouldShowRecovery } from "@/lib/vsl-offer";
 import video from "@/assets/vsl/aula-original.mp4.asset.json";
 import poster from "@/assets/vsl/aula-poster.jpg.asset.json";
 
@@ -12,71 +12,81 @@ export function CheckoutButton() {
   return <Button asChild className="checkout-button"><a href={href}>FAZER MATRÍCULA COM DESCONTO EXTRA</a></Button>;
 }
 
+function AngolaOffer() {
+  return <section className="angola-offer" aria-label="Oferta especial para Angola">
+    <h2>🇦🇴 OFERTA ESPECIAL PARA ANGOLA</h2>
+    <p className="offer-reference">De <s>{formatKwanza(ANGOLA_OFFER.referencePrice)}</s> por apenas:<small>Valor de referência</small></p>
+    <p className="offer-price">{formatKwanza(ANGOLA_OFFER.price)}</p>
+    <p>Uma oportunidade especial para aprofundar os seus conhecimentos bíblicos e fortalecer a sua fé.</p>
+    <p>E lembre-se: ao comprar pela loja oficial do Padre Alex Nogueira, você também contribui para a construção da igreja e do mosteiro.</p>
+    <CheckoutButton/>
+  </section>;
+}
+
 export default function VslExperience() {
   const player = useRef<HTMLVideoElement>(null);
+  const resumeButton = useRef<HTMLButtonElement>(null);
   const [started, setStarted] = useState(false);
   const [error, setError] = useState(false);
   const [cta, setCta] = useState(() => { try { return sessionStorage.getItem("vsl_cta_revealed") === "1"; } catch { return false; } });
   const [recovery, setRecovery] = useState(false);
-  const offer = useRef<HTMLDivElement>(null);
+  const showRecovery = (trigger: "pause" | "exit") => {
+    const current = player.current;
+    if (!current || !shouldShowRecovery(trigger, current.currentTime > 0, current.ended)) return;
+    setRecovery(true);
+    if (!current.paused) current.pause();
+  };
   useEffect(() => {
-    const stage = player.current?.closest(".stage");
-    stage?.classList.toggle("has-cta", cta);
-    if (!cta) return;
-    const frame = requestAnimationFrame(() => {
-      const bottom = offer.current?.getBoundingClientRect().bottom;
-      const top = player.current?.getBoundingClientRect().top;
-      const header = document.querySelector(".selo")?.getBoundingClientRect().height ?? 0;
-      if (bottom === undefined || top === undefined) return;
-      const excess = bottom + 16 - window.innerHeight;
-      const room = top - header - 8;
-      if (excess > 0 && room > 0) window.scrollBy({ top: Math.min(excess, room), behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [cta]);
-  useEffect(() => {
-    let engaged = false;
-    let shown = false;
-    let maximum = 0;
-    const timer = window.setTimeout(() => { engaged = true; }, 15000);
-    const show = () => {
-      if (!engaged || shown) return;
-      try { if (sessionStorage.getItem("vsl_recovery_shown") === "1") return; sessionStorage.setItem("vsl_recovery_shown", "1"); } catch { /* once per mount */ }
-      shown = true;
-      setRecovery(true);
+    const leave = (event: MouseEvent) => {
+      if (event.clientY <= 0 && window.matchMedia("(pointer:fine)").matches) showRecovery("exit");
     };
-    const leave = (event: MouseEvent) => { if (event.clientY <= 0 && window.matchMedia("(pointer:fine)").matches) show(); };
-    const scroll = () => {
-      maximum = Math.max(maximum, window.scrollY);
-      if (window.matchMedia("(pointer:coarse)").matches && maximum > 300 && window.scrollY < 40) show();
-    };
+    // Mobile browsers do not expose a cancellable exit-intent event. Preserve the
+    // paused overlay on return, without adding history entries or exit prompts.
+    const visibility = () => { if (document.visibilityState === "hidden") showRecovery("exit"); };
+    const pagehide = () => showRecovery("exit");
     document.addEventListener("mouseleave", leave);
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => { clearTimeout(timer); document.removeEventListener("mouseleave", leave); window.removeEventListener("scroll", scroll); };
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", pagehide);
+    return () => {
+      document.removeEventListener("mouseleave", leave);
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", pagehide);
+    };
   }, []);
+  useEffect(() => { if (recovery) resumeButton.current?.focus({ preventScroll: true }); }, [recovery]);
   const onProgress = () => {
     const current = player.current;
     if (!current) return;
-    const visible = revealCheckout(current.currentTime, cta);
-    if (visible && !cta) { setCta(true); try { sessionStorage.setItem("vsl_cta_revealed", "1"); } catch { /* storage unavailable */ } }
+    if (revealCheckout(current.currentTime, cta) && !cta) {
+      setCta(true);
+      try { sessionStorage.setItem("vsl_cta_revealed", "1"); } catch { /* storage unavailable */ }
+    }
     try { sessionStorage.setItem("vsl_video_position", String(Math.floor(current.currentTime))); } catch { /* storage unavailable */ }
   };
   const play = async () => {
-    if (!player.current) return;
+    const current = player.current;
+    if (!current) return;
     setError(false);
-    try { await player.current.play(); setStarted(true); } catch { setError(true); }
+    setRecovery(false);
+    try { await current.play(); setStarted(true); } catch { setError(true); }
   };
   return <div className="stage__video">
     <div className="video-shell">
-      <video ref={player} className="native-video" src={video.url} poster={started ? poster.url : undefined} playsInline controls={started} preload="metadata" onTimeUpdate={onProgress} onEnded={() => setCta(true)} onPlay={() => setStarted(true)} onError={() => setError(true)} onLoadedMetadata={() => {
+      <video ref={player} className="native-video" src={video.url} poster={poster.url} playsInline controls={started && !recovery} preload="metadata" onTimeUpdate={onProgress} onPause={() => showRecovery("pause")} onEnded={onProgress} onPlay={() => { setStarted(true); setRecovery(false); }} onError={() => setError(true)} onLoadedMetadata={() => {
         const current = player.current;
         if (!current) return;
         try { const saved = Number(sessionStorage.getItem("vsl_video_position")); if (saved > 0 && saved < current.duration - 2) current.currentTime = saved; } catch { /* start at zero */ }
       }} aria-label="Aula especial do Padre Alex Nogueira"/>
       {!started && <Button variant="ghost" className="video-start" aria-label="Reproduzir aula" onClick={() => { void play(); }}><span className="play-disc"><Play size={26} strokeWidth={1.5}/></span></Button>}
+      {recovery && <div className="video-recovery" role="dialog" aria-modal="false" aria-labelledby="recovery-message" onKeyDown={event => { if (event.key === "Escape") setRecovery(false); }}>
+        <Button variant="ghost" size="icon" className="recovery-close" aria-label="Fechar aviso" title="Fechar aviso" onClick={() => setRecovery(false)}><X/></Button>
+        <div className="recovery-content">
+          <div className="recovery-message"><p id="recovery-message">Este vídeo ficará fora do ar em breve. Essa é sua última chance de assistir até o final</p><span className="recovery-stop" aria-hidden="true"><Hand/></span></div>
+          <Button ref={resumeButton} className="recovery-resume" onClick={() => { void play(); }}>CONTINUAR ASSISTINDO</Button>
+        </div>
+      </div>}
     </div>
     {error && <p role="alert" className="mt-3 text-sm">Não foi possível reproduzir a aula. <Button variant="link" onClick={() => { player.current?.load(); void play(); }}>Tentar novamente</Button></p>}
-    {cta && <div ref={offer}><CheckoutButton/></div>}
-    <Dialog open={recovery} onOpenChange={setRecovery}><DialogContent className="max-w-sm text-center"><DialogTitle className="font-display text-3xl">Esta aula pode transformar a forma como você vive</DialogTitle><DialogDescription>e te ajudar a encontrar o caminho para viver com mais paz, direção e segurança por meio da Palavra de Deus!</DialogDescription><CheckoutButton/><Button variant="ghost" onClick={() => setRecovery(false)}>Continuar a assistir</Button></DialogContent></Dialog>
+    {cta && <AngolaOffer/>}
   </div>;
 }
