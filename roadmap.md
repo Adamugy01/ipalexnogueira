@@ -1,4 +1,5 @@
 # Reconstrução da VSL
+- [x] Adicionar pausa, som e progresso discretos como na referência e corrigir o fundo dourado do toque; verificado em / e /index, computador e telemóvel.
 - [x] Remover os controlos nativos marcados e verificar toque para pausar, aviso e continuação da aula em telemóvel e computador.
 - [x] Remover elementos marcados e estabilizar a disposição sem rolagem automática.
 - [x] Reproduzir o aviso sobre o vídeo, apenas por pausa ou intenção de saída; em telemóvel, preservado ao regressar, sem impedir sair.
