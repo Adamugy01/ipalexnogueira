@@ -15,7 +15,7 @@ export function CheckoutButton() {
 function AngolaOffer() {
   return <section className="angola-offer" aria-label="Oferta especial para Angola">
     <h2>🇦🇴 OFERTA ESPECIAL PARA ANGOLA</h2>
-    <p className="offer-reference">De <s>{formatKwanza(ANGOLA_OFFER.referencePrice)}</s> por apenas:<small>Valor de referência</small></p>
+    <p className="offer-reference">De <s aria-label={`${formatKwanza(ANGOLA_OFFER.referencePrice)}, valor de referência`}>{formatKwanza(ANGOLA_OFFER.referencePrice)}</s> por apenas:</p>
     <p className="offer-price">{formatKwanza(ANGOLA_OFFER.price)}</p>
     <p>Uma oportunidade especial para aprofundar os seus conhecimentos bíblicos e fortalecer a sua fé.</p>
     <p>E lembre-se: ao comprar pela loja oficial do Padre Alex Nogueira, você também contribui para a construção da igreja e do mosteiro.</p>
