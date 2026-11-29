@@ -1,73 +1,97 @@
-# Welcome to your Lovable project
+# Construa: Your Trusted Building Partner
 
-## Project info
+Crie uma página web simples, limpa e funcional para uma empresa chamada “Construa Build It”, especializada na venda de todo tipo de material de construção.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
 
-## How can I edit this code?
 
-There are several ways of editing your application.
 
-**Use Lovable**
+A empresa vende absolutamente tudo relacionado à construção:
+cimento, areia, brita, blocos, ferro, madeira, telhas, tintas, pincéis, ferramentas, tanques de água, tubos, conexões, material elétrico e hidráulico — inclusive itens que o cliente normalmente acha que não vai encontrar em uma loja só.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
 
-Changes made via Lovable will be committed automatically to this repo.
 
-**Use your preferred IDE**
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Objetivo da página
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-Follow these steps:
+
+
+Deixar claro que a Construa Build It tem tudo, é completa, confiável e prática.
+
+
+
+
+Estrutura obrigatória da página
+	1.	Cabeçalho simples
+	•	Logo (placeholder)
+	•	Nome: Construa Build It
+	•	Frase curta de impacto:
+“Tudo para construir. Tudo no mesmo lugar.”
+	2.	Seção principal (hero)
+	•	Texto direto, sem marketing exagerado
+	•	Destaque para variedade, estoque completo e facilidade
+	•	Botão: “Fale conosco” ou “Peça um orçamento”
+	3.	Seção “O que vendemos”
+	•	Lista clara por categorias:
+	•	Materiais básicos de construção
+	•	Tintas e acabamentos
+	•	Ferramentas
+	•	Hidráulica e elétrica
+	•	Tanques de água e acessórios
+	•	Texto reforçando que a loja vende até o que o cliente acha que não existe lá
+	4.	Seção diferencial
+	•	Estoque completo
+	•	Tudo em um só lugar
+	•	Atendimento simples e direto
+	•	Ideal para obras pequenas e grandes
+	5.	Rodapé
+	•	Contato (telefone e WhatsApp – placeholders)
+	•	Endereço (placeholder)
+	•	Horário de funcionamento
+
+
+
+
+Estilo
+	•	Design simples, moderno e limpo
+	•	Cores neutras (cinza, branco, azul ou verde)
+	•	Nada poluído, nada sofisticado demais
+	•	Foco em clareza e leitura fácil
+
+
+
+
+Linguagem
+	•	Português
+	•	Tom direto, profissional e acessível
+	•	Sem frases genéricas de marketing vazio
+
+
+
+
+Se possível, gere também:
+	•	Estrutura em HTML + CSS simples
+	•	Ou layout organizado em blocos bem definidos
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://ipalexnogueira.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/577890c6-331c-4b13-9559-f69297fb6864).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
